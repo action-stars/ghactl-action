@@ -15,11 +15,11 @@ concurrency:
 permissions: read-all
 
 jobs:
-  validate:
-    name: Validate
-    uses: action-stars/generic-workflows/.github/workflows/validate-gh-workflows.yaml@9ebbb6e9360565432fd1898fda091048be02db1b # v0.12.0
+  workflow:
+    name: Workflow
+    uses: action-stars/generic-workflows/.github/workflows/validate-gh-action.yaml@7a9d3b6f01c5c2dd838171be4705abe4a23bb739 # v0.13.0
     with:
-      auto_doc: true
+      actdoc: true
       shellcheck: true
       yamlfmt: true
       rumdl: true
@@ -28,7 +28,7 @@ jobs:
     name: Test
     runs-on: ubuntu-latest
     needs:
-      - validate
+      - workflow
     permissions:
       contents: read
     defaults:
