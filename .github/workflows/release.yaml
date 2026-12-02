@@ -8,7 +8,7 @@ on:
 jobs:
   release:
     name: Release
-    uses: action-stars/generic-workflows/.github/workflows/release.yaml@7a9d3b6f01c5c2dd838171be4705abe4a23bb739 # v0.13.0
+    uses: action-stars/generic-workflows/.github/workflows/release.yaml@a164e50464efebee15cf095b35ec411c55ca15ca # v0.13.0
     permissions:
       contents: write
     with:
