@@ -1,4 +1,5 @@
-set windows-shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
+[windows]
+set shell := ["pwsh", "-NoLogo", "-NoProfile", "-Command"]
 
 default:
     just --list
@@ -19,4 +20,4 @@ yamlfmt:
     yamlfmt -continue_on_error .
 
 docs:
-    auto-doc --colMaxWords 100 --repository action-stars/ghactl-action --filename action.yml
+    {{ if os_family() == "windows" { "./hack/docs.ps1" } else { "./hack/docs.sh" } }}
